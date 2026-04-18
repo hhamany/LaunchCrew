@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaunchCrew — The Business Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f5f3ee;
+  --accent: #c8ff00;
+  --accent2: #00d4ff;
+  --accent3: #ff6b35;
+  --mid: #1a1a1a;
+  --card: #141414;
+  --border: rgba(255,255,255,0.08);
+  --text: #e8e6e0;
+  --muted: #888;
+  --success: #00ff88;
+  --warning: #ffb800;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.5;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 100px;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 6rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 30%, rgba(200,255,0,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 70%, rgba(0,212,255,0.05) 0%, transparent 60%);
+}
+.hero-tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-tag::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 2rem;
+  color: var(--white);
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.hero-stat { }
+.hero-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+.hero-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem; right: 2rem;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-scroll::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: var(--muted);
+}
+
+/* SECTIONS */
+section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-full {
+  max-width: none;
+  border-top: 1px solid var(--border);
+  background: var(--mid);
+  padding: 5rem 2rem;
+}
+.section-full > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+.section-sub {
+  color: var(--muted);
+  max-width: 540px;
+  margin-bottom: 3rem;
+  font-size: 0.95rem;
+}
+
+/* CARDS */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+.card-accent-green { border-left: 3px solid var(--accent); border-radius: 0 16px 16px 0; }
+.card-accent-blue { border-left: 3px solid var(--accent2); border-radius: 0 16px 16px 0; }
+.card-accent-orange { border-left: 3px solid var(--accent3); border-radius: 0 16px 16px 0; }
+.card-accent-yellow { border-left: 3px solid var(--warning); border-radius: 0 16px 16px 0; }
+
+.card-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.card-body { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+/* GRIDS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin: 2px 3px 2px 0;
+  letter-spacing: 0.03em;
+}
+.badge-green { background: rgba(200,255,0,0.1); color: var(--accent); border: 1px solid rgba(200,255,0,0.2); }
+.badge-blue { background: rgba(0,212,255,0.1); color: var(--accent2); border: 1px solid rgba(0,212,255,0.2); }
+.badge-orange { background: rgba(255,107,53,0.1); color: var(--accent3); border: 1px solid rgba(255,107,53,0.2); }
+.badge-yellow { background: rgba(255,184,0,0.1); color: var(--warning); border: 1px solid rgba(255,184,0,0.2); }
+.badge-gray { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+
+/* TEAM CARDS */
+.team-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.team-card.t1::before { background: var(--accent); }
+.team-card.t2::before { background: var(--accent2); }
+.team-card.t3::before { background: var(--accent3); }
+.team-card.t4::before { background: var(--warning); }
+.team-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); }
+.team-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.team-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.av1 { background: rgba(200,255,0,0.1); color: var(--accent); }
+.av2 { background: rgba(0,212,255,0.1); color: var(--accent2); }
+.av3 { background: rgba(255,107,53,0.1); color: var(--accent3); }
+.av4 { background: rgba(255,184,0,0.1); color: var(--warning); }
+.team-role {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.team-desc { font-size: 0.825rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+.team-tasks { list-style: none; }
+.team-tasks li {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.team-tasks li::before { content: '→'; font-size: 10px; color: var(--accent); }
+.team-tasks li:last-child { border-bottom: none; }
+
+/* PHASE TIMELINE */
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+.phases::before {
+  content: '';
+  position: absolute;
+  top: 32px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  z-index: 0;
+}
+.phase {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s;
+}
+.phase:first-child { border-radius: 16px 0 0 16px; }
+.phase:last-child { border-radius: 0 16px 16px 0; }
+.phase:hover { background: #1e1e1e; }
+.phase-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+  border: 2px solid;
+}
+.pd1 { background: rgba(200,255,0,0.2); border-color: var(--accent); }
+.pd2 { background: rgba(0,212,255,0.2); border-color: var(--accent2); }
+.pd3 { background: rgba(255,107,53,0.2); border-color: var(--accent3); }
+.phase-tag { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; font-family: 'DM Mono', monospace; }
+.phase-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--white); margin-bottom: 0.75rem; }
+.phase-items { list-style: none; }
+.phase-items li {
+  font-size: 0.825rem;
+  color: var(--muted);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.phase-items li:last-child { border-bottom: none; }
+.phase-items li::before { content: '◆'; font-size: 7px; color: var(--accent); margin-top: 5px; flex-shrink: 0; }
+
+/* REVENUE VISUAL */
+.revenue-path {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 2rem 0;
+}
+.rev-step {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1rem;
+  position: relative;
+  text-align: center;
+  transition: all 0.2s;
+}
+.rev-step:first-child { border-radius: 12px 0 0 12px; }
+.rev-step:last-child { border-radius: 0 12px 12px 0; }
+.rev-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 1rem;
+  z-index: 2;
+  background: var(--black);
+  padding: 2px;
+}
+.rev-amount {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.rev-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.rev-period { font-size: 11px; color: #555; margin-top: 4px; }
+
+/* SECURITY SECTION */
+.security-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.sec-do, .sec-dont {
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid;
+}
+.sec-do { background: rgba(0,255,136,0.03); border-color: rgba(0,255,136,0.15); }
+.sec-dont { background: rgba(255,107,53,0.03); border-color: rgba(255,107,53,0.15); }
+.sec-header {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-do .sec-header { color: var(--success); }
+.sec-dont .sec-header { color: var(--accent3); }
+.sec-item {
+  font-size: 0.825rem;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.sec-item:last-child { border-bottom: none; }
+
+/* CHANNELS */
+.channel-list { display: flex; flex-direction: column; gap: 10px; }
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  transition: all 0.2s;
+}
+.channel:hover { border-color: rgba(200,255,0,0.2); }
+.channel-rank {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #333;
+  min-width: 2rem;
+}
+.channel-info { flex: 1; }
+.channel-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--white); margin-bottom: 3px; }
+.channel-desc { font-size: 0.8rem; color: var(--muted); }
+.channel-bar-wrap { width: 120px; height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; }
+.channel-bar { height: 100%; border-radius: 2px; background: var(--accent); }
+
+/* CONTENT CALENDAR */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.625rem;
+  min-height: 100px;
+}
+.cal-day-name { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; font-weight: 500; }
+.cal-post {
+  font-size: 10px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.cp-li { background: rgba(0,212,255,0.08); color: var(--accent2); }
+.cp-ig { background: rgba(255,107,53,0.08); color: var(--accent3); }
+.cp-rest { background: rgba(255,255,255,0.03); color: var(--muted); }
+
+/* TOOLS TABLE */
+.tools-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.tools-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0 1rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.tools-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.825rem;
+  background: var(--card);
+  color: var(--text);
+  vertical-align: middle;
+}
+.tools-table td:first-child { border-radius: 10px 0 0 10px; }
+.tools-table td:last-child { border-radius: 0 10px 10px 0; }
+.tools-table tr:hover td { background: #1a1a1a; }
+.free-tag { color: var(--success); font-size: 10px; font-weight: 500; }
+.paid-tag { color: var(--warning); font-size: 10px; font-weight: 500; }
+
+/* MILLION PLAN */
+.million-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+.million-steps::before {
+  content: '';
+  position: absolute;
+  left: 23px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3), var(--warning));
+}
+.m-step {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  position: relative;
+}
+.m-step-num {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.m-step-content { flex: 1; padding-top: 10px; }
+.m-step-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.m-step-target {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.m-step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* MANIFESTO */
+.manifesto {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.manifesto::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+.manifesto-quote {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+.manifesto-quote span { color: var(--accent); }
+
+/* CHECKLIST */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 18px; height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.check-box.checked { background: var(--accent); border-color: var(--accent); }
+.check-box.checked::after { content: '✓'; font-size: 11px; color: var(--black); font-weight: 700; }
+.checklist li.done { text-decoration: line-through; opacity: 0.4; }
+
+/* PROGRESS BAR */
+.progress-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; }
+.progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
+.progress-label span:first-child { color: var(--white); font-weight: 500; }
+.progress-label span:last-child { color: var(--accent); font-family: 'DM Mono', monospace; }
+.progress-bar { height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.5s; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer strong { color: var(--accent); font-family: 'Syne', sans-serif; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 0; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero > * { animation: fadeUp 0.6s ease both; }
+.hero .hero-tag { animation-delay: 0.1s; }
+.hero h1 { animation-delay: 0.2s; }
+.hero .hero-sub { animation-delay: 0.3s; }
+.hero .hero-stats { animation-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .phases { grid-template-columns: 1fr; }
+  .phase:first-child, .phase:last-child { border-radius: 0; }
+  .phase:first-child { border-radius: 16px 16px 0 0; }
+  .phase:last-child { border-radius: 0 0 16px 16px; }
+  .phases::before { display: none; }
+  .revenue-path { flex-direction: column; }
+  .rev-step:first-child, .rev-step:last-child { border-radius: 12px; }
+  .rev-step:not(:last-child)::after { content: '↓'; right: auto; bottom: -12px; top: auto; left: 50%; transform: translateX(-50%); }
+  .security-grid { grid-template-columns: 1fr; }
+  .cal-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 1rem; }
+  .nav-links { display: none; }
+  section { padding: 3rem 1rem; }
+  .manifesto { padding: 1.5rem; }
+}
+
+/* GLOW ACCENT */
+.glow { text-shadow: 0 0 40px rgba(200,255,0,0.4); }
+.highlight-box {
+  background: rgba(200,255,0,0.04);
+  border: 1px solid rgba(200,255,0,0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LC — Business Bible</div>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#million">The Million</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">LaunchCrew Studio — Internal Document — Confidential</div>
+  <h1>We're<br>building<br>the <span class="glow">future.</span></h1>
+  <p class="hero-sub">4 شباب. 3 مجالات. هدف واحد. الدوكيومنت ده هو مرجعنا الكامل — الخطة، الأدوار، الأدوات، والطريق للمليون الأول.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">Team members</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">$1M</div>
+      <div class="hero-stat-label">The goal</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">90d</div>
+      <div class="hero-stat-label">To first revenue</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">∞</div>
+      <div class="hero-stat-label">Potential</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</div>
+
+<!-- VISION -->
+<div class="section-full" id="vision" style="background: var(--mid);">
+<section style="padding: 0; max-width: 1200px; margin: 0 auto;">
+  <div class="section-num">01 — VISION & MISSION</div>
+  <h2 class="section-title">One-stop tech partner<br>لأي business أو فكرة.</h2>
+  <p class="section-sub">بنبني شركة بتقدم حلول تكنولوجية متكاملة — Development، AI، وSecurity-aware systems — للشركات الصغيرة والأفراد في مصر والمنطقة.</p>
+  <div class="grid-3">
+    <div class="card card-accent-green">
+      <div class="card-label">Core Focus 1</div>
+      <div class="card-title">Software Development</div>
+      <div class="card-body">مواقع، أنظمة، dashboards، MVPs للستارتابس. ده الدخل الرئيسي في البداية.</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-label">Core Focus 2</div>
+      <div class="card-title">AI Solutions</div>
+      <div class="card-body">Chatbots، automation، AI integrations. ده الـ "wow factor" اللي بيفرقنا عن أي agency تانية.</div>
+    </div>
+    <div class="card card-accent-orange">
+      <div class="card-label">Core Focus 3</div>
+      <div class="card-title">Security-Aware Builds</div>
+      <div class="card-body">مش security experts من البداية — بس بنبني كل حاجة بـ security basics صح. ده الـ competitive edge.</div>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top: 1rem;">
+    <div class="card-label" style="margin-bottom:0.5rem">الـ Unfair Advantage بتاعنا</div>
+    <div style="font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); line-height: 1.5;">
+      بينما كل agency تانية في مصر بتعمل "website"،<br>
+      <span style="color: var(--accent);">إحنا بنعمل website + AI chatbot + automation system + security basics — في نفس الوقت.</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-num">02 — TEAM STRUCTURE</div>
+  <h2 class="section-title">كل واحد فيكم<br>بيعمل إيه بالظبط.</h2>
+  <p class="section-sub">4 أدوار واضحة. مفيش تداخل. مفيش "مش شغلتي". كل واحد مسؤول ومحاسَب.</p>
+  <div class="grid-2">
+    <div class="team-card t1">
+      <div class="team-number">ROLE — 01</div>
+      <div class="team-avatar av1">TL</div>
+      <div class="team-role">Tech Lead / CEO</div>
+      <div class="team-desc">الشخص الأكثر خبرة في إدارة المشاريع والتواصل مع العملاء. بيراجع الكود ويتخذ القرارات التقنية الكبيرة. هو كمان بيتعلم security basics ويكون واجهة الاستشارات.</div>
+      <ul class="team-tasks">
+        <li>إدارة الفريق والمشاريع</li>
+        <li>التفاوض والتواصل مع العملاء</li>
+        <li>Architecture decisions</li>
+        <li>تعلم basic security بالتدريج</li>
+        <li>متابعة الـ KPIs والأهداف</li>
+      </ul>
+      <div style="margin-top: 0.75rem;">
+        <span class="badge badge-green">Leadership</span>
+        <span class="badge badge-green">Client Relations</span>
+        <span class="badge badge-green">Tech Strategy</span>
+      </div>
+    </div>
+    <div class="team-card t2">
+      <div class="team-number">ROLE — 02</div>
+      <div class="team-avatar av2">FS</div>
+      <div class="team-role">Full-Stack Developer</div>
+      <div class="team-desc">المحرك الرئيسي للبناء. بيبني المواقع والأنظمة والـ APIs. أهم دور في المشاريع الأولى لأن ده هو المنتج اللي بنبيعه.</div>
+      <ul class="team-tasks">
+        <li>Frontend: React / Next.js / Tailwind</li>
+        <li>Backend: Node.js أو Django</li>
+        <li>Database: PostgreSQL / Supabase</li>
+        <li>APIs & integrations</li>
+        <li>Deployment: Vercel / Railway</li>
+      </ul>
+      <div style="margin-top: 0.75rem;">
+        <span class="badge badge-blue">React</span>
+        <span class="badge badge-blue">Node.js</span>
+        <span class="badge badge-blue">Supabase</span>
+        <span class="badge badge-blue">APIs</span>
+      </div>
+    </div>
+    <div class="team-card t3">
+      <div class="team-number">ROLE — 03</div>
+      <div class="team-avatar av3">AI</div>
+      <div class="team-role">AI Engineer + Automation</div>
+      <div class="team-desc">بيضيف الـ "wow factor" لكل مشروع. مش لازم PhD — الـ APIs بتعمل المعظم. بيبني chatbots وautomations وبيضيف AI features على المشاريع.</div>
+      <ul class="team-tasks">
+        <li>Chatbots بـ OpenAI / Claude API</li>
+        <li>Automation بـ Make.com / n8n</li>
+        <li>AI integrations في المواقع</li>
+        <li>Smart dashboards</li>
+        <li>WhatsApp / Telegram bots</li>
+      </ul>
+      <div style="margin-top: 0.75rem;">
+        <span class="badge badge-orange">OpenAI API</span>
+        <span class="badge badge-orange">Claude API</span>
+        <span class="badge badge-orange">Make.com</span>
+        <span class="badge badge-orange">n8n</span>
+      </div>
+    </div>
+    <div class="team-card t4">
+      <div class="team-number">ROLE — 04</div>
+      <div class="team-avatar av4">MK</div>
+      <div class="team-role">Designer + Marketing Lead</div>
+      <div class="team-desc">اللي بيخلي الناس تعرفنا. UI/UX في Figma، بيعمل البراند، بيدير السوشيال، وبيعمل outreach للعملاء. ده الدور اللي بيجيب الفلوس من بره.</div>
+      <ul class="team-tasks">
+        <li>UI/UX design في Figma</li>
+        <li>Social media: Instagram + LinkedIn</li>
+        <li>Content creation بالعربي والإنجليزي</li>
+        <li>Cold DMs: 20 رسالة/يوم</li>
+        <li>Brand identity وmaterials</li>
+      </ul>
+      <div style="margin-top: 0.75rem;">
+        <span class="badge badge-yellow">Figma</span>
+        <span class="badge badge-yellow">Canva</span>
+        <span class="badge badge-yellow">CapCut</span>
+        <span class="badge badge-yellow">Outreach</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1rem;" class="card">
+    <div class="card-label">قاعدة الفريق الذهبية</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 0.5rem; margin-top: 0.75rem;">
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--accent)">→</span>كل واحد مسؤول عن deliverables واضحة كل أسبوع</div>
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--accent)">→</span>لقاء أسبوعي 1 ساعة — كل واحد بيرفع تقرير</div>
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--accent)">→</span>Execution أهم من الكلام — قرر واعمل</div>
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--accent)">→</span>Notion لمتابعة كل المهام والمشاريع</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES & PRICING -->
+<div class="section-full" id="services">
+<section style="padding: 0; max-width: 1200px; margin: 0 auto;">
+  <div class="section-num">03 — SERVICES & PRICING</div>
+  <h2 class="section-title">شو ببيع.<br>بكام. لمين.</h2>
+  <p class="section-sub">ابدأوا بـ 2 خدمات بس. زودوا بعد ما يبدأ الـ cash flow يتحرك.</p>
+
+  <div class="grid-2" style="margin-bottom: 1rem;">
+    <div class="card" style="border: 1px solid rgba(200,255,0,0.2); background: rgba(200,255,0,0.02);">
+      <div class="badge badge-green" style="margin-bottom: 0.75rem;">ابدأ دلوقتي ← PRIORITY 1</div>
+      <div class="card-title">Web & System Development</div>
+      <div class="card-body" style="margin-bottom: 1rem;">مواقع، أنظمة حجز، dashboards، MVPs للستارتابس</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">Landing page</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace; font-weight:500;">$300 – $800</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">Business website</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace; font-weight:500;">$800 – $2,000</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">Booking / POS system</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace; font-weight:500;">$1,500 – $4,000</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0;">
+          <span style="color:var(--muted)">MVP for startups</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace; font-weight:500;">$3,000 – $8,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="border: 1px solid rgba(0,212,255,0.2); background: rgba(0,212,255,0.02);">
+      <div class="badge badge-blue" style="margin-bottom: 0.75rem;">ابدأ دلوقتي ← PRIORITY 1</div>
+      <div class="card-title">Business Digital Solutions</div>
+      <div class="card-body" style="margin-bottom: 1rem;">CRM، اشتراكات، payment integrations. ده محرك الـ recurring revenue</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">Setup fee</span>
+          <span style="color:var(--accent2); font-family:'DM Mono',monospace; font-weight:500;">$500 – $1,500</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">Monthly maintenance retainer</span>
+          <span style="color:var(--accent2); font-family:'DM Mono',monospace; font-weight:500;">$100 – $300/mo</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0;">
+          <span style="color:var(--muted)">Add-ons (payments, loyalty)</span>
+          <span style="color:var(--accent2); font-family:'DM Mono',monospace; font-weight:500;">$300 – $800</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="badge badge-yellow" style="margin-bottom: 0.75rem;">شهر 2-3 ← PRIORITY 2</div>
+      <div class="card-title">AI Solutions</div>
+      <div class="card-body" style="margin-bottom: 1rem;">Chatbots، automation، AI integrations</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">AI chatbot for business</span>
+          <span style="color:var(--warning); font-family:'DM Mono',monospace; font-weight:500;">$500 – $2,000</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0;">
+          <span style="color:var(--muted)">Monthly AI retainer</span>
+          <span style="color:var(--warning); font-family:'DM Mono',monospace; font-weight:500;">$200 – $500/mo</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="badge badge-orange" style="margin-bottom: 0.75rem;">شهر 2-3 ← PRIORITY 2</div>
+      <div class="card-title">Tech Consulting</div>
+      <div class="card-body" style="margin-bottom: 1rem;">Roadmaps، audits، idea validation</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <span style="color:var(--muted)">1-hour consultation</span>
+          <span style="color:var(--accent3); font-family:'DM Mono',monospace; font-weight:500;">$50 – $150</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding: 6px 0;">
+          <span style="color:var(--muted)">Full audit & roadmap</span>
+          <span style="color:var(--accent3); font-family:'DM Mono',monospace; font-weight:500;">$300 – $800</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+      <div>
+        <div class="card-label">Target: Month 1</div>
+        <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent);">$1,500 – $3,500</div>
+        <div style="font-size:0.75rem; color:var(--muted);">من 2-3 مشاريع صغيرة</div>
+      </div>
+      <div>
+        <div class="card-label">Target: Month 3</div>
+        <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent2);">$5,000 – $8,000</div>
+        <div style="font-size:0.75rem; color:var(--muted);">مشاريع + retainers</div>
+      </div>
+      <div>
+        <div class="card-label">Target: Month 6</div>
+        <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent3);">$15,000+</div>
+        <div style="font-size:0.75rem; color:var(--muted);">Scale + SaaS أولى</div>
+      </div>
+      <div>
+        <div class="card-label">Target: Year 2</div>
+        <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--warning);">$1,000,000</div>
+        <div style="font-size:0.75rem; color:var(--muted);">المليون الأول 🚀</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="section-num">04 — CYBERSECURITY PLAN</div>
+  <h2 class="section-title">الأمن السيبراني —<br>الحل الذكي.</h2>
+  <p class="section-sub">90% من عملاء الشركات الصغيرة محتاجين basic security بس. إليكم الخطة الصادقة.</p>
+  <div class="security-grid">
+    <div class="sec-do">
+      <div class="sec-header">
+        <span style="font-size:16px">✓</span>
+        افعلوا دلوقتي — Basic Security Checklist
+      </div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>SSL certificates — Let's Encrypt (مجاني على كل المواقع)</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>Cloudflare WAF — بيحمي من 80% الهجمات (مجاني)</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>2FA على كل حسابات العميل والفريق</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>Environment variables — ممنوع hardcoded secrets</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>Input validation لمنع SQL injection</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>Automated backups لكل مشروع</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>CORS settings صح على كل API</div>
+      <div class="sec-item"><span style="color:var(--success)">✓</span>Sentry للـ error monitoring (free tier)</div>
+      <div style="margin-top: 0.75rem;"><span class="badge badge-green">يتسوّق كـ "Security-First Development"</span></div>
+    </div>
+    <div class="sec-dont">
+      <div class="sec-header">
+        <span style="font-size:16px">✗</span>
+        متعملوهوش دلوقتي — كونوا صريحين
+      </div>
+      <div class="sec-item"><span style="color:var(--accent3)">✗</span>Penetration testing — مش دلوقتي</div>
+      <div class="sec-item"><span style="color:var(--accent3)">✗</span>Advanced malware analysis — مش في خططنا القريبة</div>
+      <div class="sec-item"><span style="color:var(--accent3)">✗</span>Enterprise SOC setup — ده client تاني خالص</div>
+      <div class="sec-item"><span style="color:var(--accent3)">✗</span>لو عميل طلب ده: قولوله "بنتعاون مع متخصص فيه"</div>
+      <div style="margin-top: 1rem; padding: 1rem; background: rgba(255,107,53,0.05); border-radius: 8px; border: 1px solid rgba(255,107,53,0.1);">
+        <div style="font-size:0.8rem; color:var(--accent3); font-weight:500; margin-bottom:4px;">الحل طويل الأمد</div>
+        <div style="font-size:0.775rem; color:var(--muted); line-height:1.6;">دوّروا على freelance cybersecurity expert تتعاونوا معاه على المشاريع اللي محتاجة advanced security. العمولة 20-30%. الصدق بيبني trust أكتر من التظاهر.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<div class="section-full" id="roadmap">
+<section style="padding: 0; max-width: 1200px; margin: 0 auto;">
+  <div class="section-num">05 — EXECUTION ROADMAP</div>
+  <h2 class="section-title">الخطة<br>أسبوع بأسبوع.</h2>
+  <p class="section-sub">مفيش "لما نبقى جاهزين". الخطة دي هي اللي تخليكم جاهزين.</p>
+
+  <div class="phases" style="margin-bottom: 2rem;">
+    <div class="phase">
+      <div class="phase-dot pd1"></div>
+      <div class="phase-tag">Phase 1 — Week 1–2</div>
+      <div class="phase-title">Foundation</div>
+      <ul class="phase-items">
+        <li>اتفقوا على اسم الاستوديو واللوجو</li>
+        <li>افتحوا LinkedIn + Instagram بـ branding احترافي</li>
+        <li>ابنوا portfolio website (الشو-كيس الأول)</li>
+        <li>حددوا أول service بسعر واضح</li>
+        <li>كل واحد يكتب bio احترافي</li>
+        <li>جهّزوا Notion workspace مشترك</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot pd2"></div>
+      <div class="phase-tag">Phase 2 — Week 3–4</div>
+      <div class="phase-title">First Clients</div>
+      <ul class="phase-items">
+        <li>20 DM يومي على Instagram + LinkedIn</li>
+        <li>اعرضوا أول عميل سعر مخفوض مقابل testimonial</li>
+        <li>سلّموا بسرعة — جودة ممتازة</li>
+        <li>صوّروا العملية للـ content</li>
+        <li>اطلبوا review + 2 referrals</li>
+        <li>اعملوا Upwork profile</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot pd3"></div>
+      <div class="phase-tag">Phase 3 — Month 2–3</div>
+      <div class="phase-title">Build & Scale</div>
+      <ul class="phase-items">
+        <li>2-3 مشاريع متوازية</li>
+        <li>حوّلوا عميل واحد لـ monthly retainer</li>
+        <li>Facebook ads بـ $5-10/يوم</li>
+        <li>أضيفوا AI كـ upsell على العملاء الموجودين</li>
+        <li>ابدأوا تفكروا في أول SaaS product</li>
+        <li>استهدفوا $5,000+/شهر</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-num" style="margin-bottom:1rem">Revenue Journey</div>
+  <div class="revenue-path">
+    <div class="rev-step">
+      <div class="rev-amount">$0</div>
+      <div class="rev-label">Day 1</div>
+      <div class="rev-period">اليوم</div>
+    </div>
+    <div class="rev-step">
+      <div class="rev-amount">$1.5K</div>
+      <div class="rev-label">Month 1</div>
+      <div class="rev-period">أول 3 عملاء</div>
+    </div>
+    <div class="rev-step">
+      <div class="rev-amount">$5K</div>
+      <div class="rev-label">Month 3</div>
+      <div class="rev-period">projects + retainers</div>
+    </div>
+    <div class="rev-step">
+      <div class="rev-amount">$15K</div>
+      <div class="rev-label">Month 6</div>
+      <div class="rev-period">scale + AI upsells</div>
+    </div>
+    <div class="rev-step">
+      <div class="rev-amount">$50K</div>
+      <div class="rev-label">Month 12</div>
+      <div class="rev-period">SaaS + agency</div>
+    </div>
+    <div class="rev-step" style="border: 1px solid rgba(200,255,0,0.3); background: rgba(200,255,0,0.03);">
+      <div class="rev-amount" style="font-size:1.5rem;">$1M</div>
+      <div class="rev-label">Year 2</div>
+      <div class="rev-period">THE GOAL 🚀</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- MARKETING -->
+<section id="marketing">
+  <div class="section-num">06 — HOW PEOPLE FIND US</div>
+  <h2 class="section-title">6 channels.<br>كلها مجانية أو رخيصة.</h2>
+  <p class="section-sub">مرتبين حسب الأولوية. ابدأوا بالأول ثم زودوا.</p>
+  <div class="channel-list" style="margin-bottom: 2rem;">
+    <div class="channel">
+      <div class="channel-rank">01</div>
+      <div class="channel-info">
+        <div class="channel-name">Direct Outreach — DMs on Instagram + LinkedIn</div>
+        <div class="channel-desc">20 رسالة personalized يومياً لأصحاب المطاعم والجيمات والبراندات. ده أسرع طريق لأول عميل.</div>
+      </div>
+      <span class="badge badge-green">مجاني</span>
+      <div class="channel-bar-wrap"><div class="channel-bar" style="width:100%"></div></div>
+    </div>
+    <div class="channel">
+      <div class="channel-rank">02</div>
+      <div class="channel-info">
+        <div class="channel-name">LinkedIn + Instagram Content — 4-5 posts/week</div>
+        <div class="channel-desc">Case studies، educational posts، behind the scenes. يبدأ يأثر بعد 60-90 يوم لكنه compound.</div>
+      </div>
+      <span class="badge badge-green">مجاني</span>
+      <div class="channel-bar-wrap"><div class="channel-bar" style="width:85%"></div></div>
+    </div>
+    <div class="channel">
+      <div class="channel-rank">03</div>
+      <div class="channel-info">
+        <div class="channel-name">Portfolio Site + Behance + GitHub</div>
+        <div class="channel-desc">كل مشروع على Behance وGitHub. موقعكم هو أول proof إنكم تعرفوا تعملوا مواقع.</div>
+      </div>
+      <span class="badge badge-green">مجاني</span>
+      <div class="channel-bar-wrap"><div class="channel-bar" style="width:70%"></div></div>
+    </div>
+    <div class="channel">
+      <div class="channel-rank">04</div>
+      <div class="channel-info">
+        <div class="channel-name">Facebook & Instagram Ads — Egypt targeting</div>
+        <div class="channel-desc">$5-15/يوم. استهدفوا أصحاب الأعمال الصغيرة في مصر. Offer: "Free Website Audit".</div>
+      </div>
+      <span class="badge badge-yellow">$5-15/day</span>
+      <div class="channel-bar-wrap"><div class="channel-bar" style="width:75%"></div></div>
+    </div>
+    <div class="channel">
+      <div class="channel-rank">05</div>
+      <div class="channel-info">
+        <div class="channel-name">Referrals & Egyptian Tech Community</div>
+        <div class="channel-desc">Flat6Labs، AUC startups، Cairo tech groups. كل عميل راضي يجيب 2 referrals بـ incentive.</div>
+      </div>
+      <span class="badge badge-green">مجاني</span>
+      <div class="channel-bar-wrap"><div class="channel-bar" style="width:65%"></div></div>
+    </div>
+    <div class="channel">
+      <div class="channel-rank">06</div>
+      <div class="channel-info">
+        <div class="channel-name">Upwork — International Clients</div>
+        <div class="channel-desc">العمل الدولي بأسعار مصرية = competitive advantage كبير. يملأ الفراغات بين المشاريع المحلية.</div>
+      </div>
+      <span class="badge badge-blue">Global</span>
+      <div class="channel-bar-wrap"><div class="channel-bar" style="width:60%"></div></div>
+    </div>
+  </div>
+
+  <div class="section-num" style="margin-bottom:1rem">Content Calendar — Weekly Template</div>
+  <div class="cal-grid">
+    <div class="cal-day">
+      <div class="cal-day-name">Mon</div>
+      <div class="cal-post cp-li">LI: Case study / before-after</div>
+    </div>
+    <div class="cal-day">
+      <div class="cal-day-name">Tue</div>
+      <div class="cal-post cp-ig">IG: Reel — demo of work</div>
+    </div>
+    <div class="cal-day">
+      <div class="cal-day-name">Wed</div>
+      <div class="cal-post cp-li">LI: Educational — "5 mistakes..."</div>
+      <div class="cal-post cp-ig">IG: Carousel — what we built</div>
+    </div>
+    <div class="cal-day">
+      <div class="cal-day-name">Thu</div>
+      <div class="cal-post cp-ig">IG: Behind the scenes</div>
+    </div>
+    <div class="cal-day">
+      <div class="cal-day-name">Fri</div>
+      <div class="cal-post cp-li">LI: Hot take / opinion</div>
+      <div class="cal-post cp-ig">IG: Client spotlight</div>
+    </div>
+    <div class="cal-day">
+      <div class="cal-day-name">Sat</div>
+      <div class="cal-post cp-ig">IG: Stories Q&A / polls</div>
+      <div class="cal-post cp-rest">DMs: 20 outreach messages</div>
+    </div>
+    <div class="cal-day">
+      <div class="cal-day-name">Sun</div>
+      <div class="cal-post cp-rest">Weekly team meeting</div>
+      <div class="cal-post cp-rest">Plan next week content</div>
+    </div>
+  </div>
+  <p style="font-size:0.75rem; color:var(--muted); margin-top:0.75rem;">LI = LinkedIn &nbsp;|&nbsp; IG = Instagram &nbsp;|&nbsp; Arabic + English دايماً</p>
+</section>
+
+<!-- TOOLS -->
+<div class="section-full" id="tools">
+<section style="padding: 0; max-width: 1200px; margin: 0 auto;">
+  <div class="section-num">07 — TOOLS & STACK</div>
+  <h2 class="section-title">كل أداة<br>محتاجوها.</h2>
+  <p class="section-sub">معظمها مجاني أو رخيص جداً. مفيش عذر.</p>
+  <table class="tools-table">
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Category</th>
+        <th>Used for</th>
+        <th>Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong style="color:var(--white)">Next.js + React</strong></td><td><span class="badge badge-blue">Dev</span></td><td style="color:var(--muted)">Frontend — كل المواقع</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Node.js / Django</strong></td><td><span class="badge badge-blue">Dev</span></td><td style="color:var(--muted)">Backend + APIs</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Supabase</strong></td><td><span class="badge badge-blue">Dev</span></td><td style="color:var(--muted)">Database + Auth (Postgres)</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Vercel</strong></td><td><span class="badge badge-blue">Dev</span></td><td style="color:var(--muted)">Frontend hosting</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Railway / DigitalOcean</strong></td><td><span class="badge badge-blue">Dev</span></td><td style="color:var(--muted)">Backend hosting</td><td><span class="paid-tag">$5-20/mo</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Tailwind CSS</strong></td><td><span class="badge badge-blue">Dev</span></td><td style="color:var(--muted)">Styling — كل المشاريع</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Claude API</strong></td><td><span class="badge badge-orange">AI</span></td><td style="color:var(--muted)">Chatbots + AI features</td><td><span class="paid-tag">Pay per use</span></td></tr>
+      <tr><td><strong style="color:var(--white)">OpenAI API</strong></td><td><span class="badge badge-orange">AI</span></td><td style="color:var(--muted)">GPT integrations</td><td><span class="paid-tag">Pay per use</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Make.com</strong></td><td><span class="badge badge-orange">AI</span></td><td style="color:var(--muted)">Automation workflows</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">n8n</strong></td><td><span class="badge badge-orange">AI</span></td><td style="color:var(--muted)">Self-hosted automation</td><td><span class="free-tag">FREE (self-host)</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Figma</strong></td><td><span class="badge badge-yellow">Design</span></td><td style="color:var(--muted)">UI/UX design كل المشاريع</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Canva</strong></td><td><span class="badge badge-yellow">Design</span></td><td style="color:var(--muted)">Social media posts</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">CapCut</strong></td><td><span class="badge badge-yellow">Design</span></td><td style="color:var(--muted)">Reels + video content</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Cloudflare</strong></td><td><span class="badge badge-green">Security</span></td><td style="color:var(--muted)">WAF + DNS + CDN</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Let's Encrypt</strong></td><td><span class="badge badge-green">Security</span></td><td style="color:var(--muted)">SSL certificates</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Sentry</strong></td><td><span class="badge badge-green">Security</span></td><td style="color:var(--muted)">Error monitoring</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Notion</strong></td><td><span class="badge badge-gray">Team</span></td><td style="color:var(--muted)">Project management + docs</td><td><span class="free-tag">FREE tier</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Discord / Slack</strong></td><td><span class="badge badge-gray">Team</span></td><td style="color:var(--muted)">Team communication</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Toggl</strong></td><td><span class="badge badge-gray">Team</span></td><td style="color:var(--muted)">Time tracking per project</td><td><span class="free-tag">FREE</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Wave / QuickBooks</strong></td><td><span class="badge badge-gray">Team</span></td><td style="color:var(--muted)">Invoicing + accounting</td><td><span class="free-tag">FREE (Wave)</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Payoneer / Wise</strong></td><td><span class="badge badge-gray">Finance</span></td><td style="color:var(--muted)">International payments</td><td><span class="paid-tag">Small fees</span></td></tr>
+      <tr><td><strong style="color:var(--white)">Paymob / Fawry</strong></td><td><span class="badge badge-gray">Finance</span></td><td style="color:var(--muted)">Egyptian payments</td><td><span class="paid-tag">% per txn</span></td></tr>
+      <tr><td><strong style="color:var(--white); color:var(--accent)">Claude (claude.ai)</strong></td><td><span class="badge badge-orange">AI Secret Weapon</span></td><td style="color:var(--muted)">Coding + Design + Strategy — كل حاجة</td><td><span class="paid-tag">Pro plan</span></td></tr>
+    </tbody>
+  </table>
+</section>
+</div>
+
+<!-- THE MILLION PLAN -->
+<section id="million">
+  <div class="section-num">08 — THE MILLION DOLLAR PLAN</div>
+  <h2 class="section-title">الطريق<br>للمليون.</h2>
+  <p class="section-sub">مش حلم — ده math بسيط لو عملتوه صح.</p>
+
+  <div class="grid-2" style="margin-bottom: 2rem;">
+    <div class="card" style="background: rgba(200,255,0,0.03); border-color: rgba(200,255,0,0.15);">
+      <div class="card-label">The Math — Year 2</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 0.5rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.825rem; padding:6px 0; border-bottom:1px solid var(--border);">
+          <span style="color:var(--muted)">10 retainer clients × $500/mo</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace;">$60K/yr</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.825rem; padding:6px 0; border-bottom:1px solid var(--border);">
+          <span style="color:var(--muted)">5 projects/month × $3,000 avg</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace;">$180K/yr</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.825rem; padding:6px 0; border-bottom:1px solid var(--border);">
+          <span style="color:var(--muted)">SaaS product × 200 users × $50/mo</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace;">$120K/yr</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.825rem; padding:6px 0; border-bottom:1px solid var(--border);">
+          <span style="color:var(--muted)">Upwork international × $5K/mo</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace;">$60K/yr</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.825rem; padding:6px 0; border-bottom:1px solid var(--border);">
+          <span style="color:var(--muted)">AI consulting retainers</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace;">$80K/yr</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.825rem; padding:6px 0;">
+          <span style="color:var(--muted)">Enterprise projects (1-2/yr)</span>
+          <span style="color:var(--accent); font-family:'DM Mono',monospace;">$100K+/yr</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid rgba(200,255,0,0.2); margin-top:4px;">
+          <span style="color:var(--white); font-weight:500; font-family:'Syne',sans-serif;">Total Potential</span>
+          <span style="color:var(--accent); font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem;">$600K – $1M+</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">الـ 3 Stream Strategy</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 0.75rem;">
+        <div>
+          <div style="font-family:'Syne',sans-serif; font-weight:600; font-size:0.9rem; color:var(--accent); margin-bottom:4px;">Stream 1 — Services (Cash Flow)</div>
+          <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">Projects + retainers. بتدأوا بيها. بتأمن الرواتب والمصروفات. ده الأساس اللي بيخليكم تعيشوا.</div>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif; font-weight:600; font-size:0.9rem; color:var(--accent2); margin-bottom:4px;">Stream 2 — SaaS Products (Scale)</div>
+          <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">أي مشكلة مشتركة عندكم عملاء كتير، ابنوها كـ SaaS. مثلاً: نظام حجز للمطاعم المصرية بـ $50/mo. ده اللي بيضاعف الدخل.</div>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif; font-weight:600; font-size:0.9rem; color:var(--accent3); margin-bottom:4px;">Stream 3 — Equity Projects (Moonshots)</div>
+          <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">بناء مشاريع مقابل equity بدل كاش. واحدة منهم تنجح = تغيير الحياة. دايماً يكون جانبي مش أساسي.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="million-steps">
+    <div class="m-step">
+      <div class="m-step-num">01</div>
+      <div class="m-step-content">
+        <div class="m-step-title">Land the first 3 clients</div>
+        <div class="m-step-target">Target: $3,000 — Month 1</div>
+        <div class="m-step-desc">Outreach مكثّف. أول عميل بسعر مخفوض مقابل testimonial. سرعة التسليم أهم من الكمال. Portfolio حقيقي يبدأ من هنا.</div>
+      </div>
+    </div>
+    <div class="m-step">
+      <div class="m-step-num">02</div>
+      <div class="m-step-content">
+        <div class="m-step-title">Build recurring revenue</div>
+        <div class="m-step-target">Target: $5,000/mo — Month 3</div>
+        <div class="m-step-desc">حوّلوا كل عميل project لـ retainer. Maintenance، AI chatbot، hosting management. الـ recurring revenue ده الأمان.</div>
+      </div>
+    </div>
+    <div class="m-step">
+      <div class="m-step-num">03</div>
+      <div class="m-step-content">
+        <div class="m-step-title">Add AI as a premium upsell</div>
+        <div class="m-step-target">Target: +$2,000/mo — Month 3-4</div>
+        <div class="m-step-desc">كل عميل عنده موقع = فرصة لـ AI chatbot. "عايز bot يرد على عملاءك على WhatsApp؟ $500 setup + $200/mo". معظمهم هيقولوا YES.</div>
+      </div>
+    </div>
+    <div class="m-step">
+      <div class="m-step-num">04</div>
+      <div class="m-step-content">
+        <div class="m-step-title">Identify & build first SaaS</div>
+        <div class="m-step-target">Target: $3,000 MRR — Month 8-10</div>
+        <div class="m-step-desc">بعد ما تشوفوا pattern عند عملاء كتير، ابنوا الحل كـ SaaS. نظام حجز، CRM للمطاعم، loyalty system. ده اللي بيضاعف الدخل.</div>
+      </div>
+    </div>
+    <div class="m-step">
+      <div class="m-step-num">05</div>
+      <div class="m-step-content">
+        <div class="m-step-title">Go regional — MENA expansion</div>
+        <div class="m-step-target">Target: $15,000/mo — Month 12</div>
+        <div class="m-step-desc">السوق المصري هو البداية — مش النهاية. KSA، UAE، ليبيا، المغرب. نفس المنتجات، سوق أضخم. Upwork بيفتح الباب الدولي.</div>
+      </div>
+    </div>
+    <div class="m-step">
+      <div class="m-step-num">06</div>
+      <div class="m-step-content">
+        <div class="m-step-title">The million 🚀</div>
+        <div class="m-step-target">$1,000,000 — Year 2</div>
+        <div class="m-step-desc">مش خيال. Services + SaaS + equity = $1M totally reachable. كل اللي بيفصلكم عنه هو التنفيذ المتسق يوم بيوم. الرقم ده مش هيجي يجري وراكم — انتوا اللي بتمشوا ناحيته كل يوم.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<div class="section-full" id="checklist">
+<section style="padding: 0; max-width: 1200px; margin: 0 auto;">
+  <div class="section-num">09 — WEEK 1 CHECKLIST</div>
+  <h2 class="section-title">افعلوا ده<br>قبل نهاية الأسبوع.</h2>
+  <p class="section-sub">قدروا تعلّموا الـ checklist وتتابعوا التقدم مع بعض.</p>
+
+  <div class="grid-2">
+    <div>
+      <div style="font-size:11px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem; font-family:'DM Mono',monospace;">FOUNDATION</div>
+      <ul class="checklist" id="list1">
+        <li onclick="toggle(this)"><div class="check-box"></div><span>اجتمعوا الأربعة وحددوا اسم الاستوديو</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>اختاروا اللوجو والألوان (Figma)</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>ابنوا portfolio website بمشاريعكم</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>افتحوا LinkedIn page للاستوديو</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>افتحوا Instagram Business account</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>جهزوا Notion workspace مشترك</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>افتحوا Discord / Slack للتواصل</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>حددوا أول service وسعرها بوضوح</span></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:11px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem; font-family:'DM Mono',monospace;">OUTREACH & CONTENT</div>
+      <ul class="checklist" id="list2">
+        <li onclick="toggle(this)"><div class="check-box"></div><span>اكتبوا first offer واضح بسعر</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>ابعتوا 20 DM لأصحاب businesses تعرفوهم</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>انشروا announcement post (من إحنا)</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>اعملوا free demo project للـ portfolio</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>اعملوا Upwork profiles للأعضاء</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>جهزوا Payoneer / Wise accounts</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>تعلموا basic security checklist (SSL, 2FA)</span></li>
+        <li onclick="toggle(this)"><div class="check-box"></div><span>حددوا أول اجتماع أسبوعي ثابت</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem;">
+    <div style="font-size:11px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem; font-family:'DM Mono',monospace;">PROGRESS</div>
+    <div class="progress-section">
+      <div class="progress-label">
+        <span>Week 1 Completion</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- MANIFESTO -->
+<section>
+  <div class="manifesto">
+    <div class="card-label" style="margin-bottom: 1.5rem;">THE LAUNCHCREW MANIFESTO</div>
+    <div class="manifesto-quote">بنتعلم بسرعة. بنجرب ونغلط ونتعلم.<br><span>Execution أهم من الكلام.</span><br>كل واحد مسؤول.</div>
+    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 1rem;">
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px;"><span style="color:var(--accent)">→</span>الاستوديو بتاعنا بيتولد لما بنكسب أول عميل — مش لما بنخلّص كل تحضير</div>
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px;"><span style="color:var(--accent)">→</span>مفيش عذر اسمه "مش جاهزين" — الجاهزية بتيجي من الفعل</div>
+      <div style="font-size:0.825rem; color:var(--muted); display:flex; gap:8px;"><span style="color:var(--accent)">→</span>Claude بيساعدنا نبني أسرع — لكن الـ Vision والـ Execution بتاعتنا إحنا</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--accent); margin-bottom:0.5rem;">LAUNCHCREW STUDIO</div>
+  <div style="margin-bottom: 0.5rem;">The Business Bible — Internal Document — v1.0</div>
+  <div>Built with Claude × LaunchCrew &nbsp;|&nbsp; <strong>الطريق للمليون يبدأ النهارده.</strong></div>
+</footer>
+
+<script>
+function toggle(li) {
+  const box = li.querySelector('.check-box');
+  box.classList.toggle('checked');
+  li.classList.toggle('done');
+  updateProgress();
+  saveState();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.checklist li');
+  const done = document.querySelectorAll('.check-box.checked').length;
+  const pct = Math.round((done / all.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function saveState() {
+  const states = [];
+  document.querySelectorAll('.checklist li').forEach((li, i) => {
+    states.push(li.classList.contains('done'));
+  });
+  try { localStorage.setItem('lc_checklist', JSON.stringify(states)); } catch(e){}
+}
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('lc_checklist') || '[]');
+    document.querySelectorAll('.checklist li').forEach((li, i) => {
+      if (s[i]) {
+        li.querySelector('.check-box').classList.add('checked');
+        li.classList.add('done');
+      }
+    });
+    updateProgress();
+  } catch(e){}
+}
+
+loadState();
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .team-card, .channel, .phase, .m-step').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
